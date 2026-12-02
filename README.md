@@ -43,6 +43,13 @@ System.out.println(JSONUtil.toJsonStr(userInfoB2));
 String textC1 = "上海市黄浦区南苏州路333号中国东方航空公司";
 UserInfo userInfoC1 = SmartAgent.parseUserAddressString(textC1).getUserInfo();
 System.out.println(JSONUtil.toJsonStr(userInfoC1));
+
+timer.start("C2");
+String textC2 = "大东庄村 2005 号 张三18888888888";
+UserInfo userInfoC2 = SmartAgent.parseUserAddressString(textC2).getUserInfo();
+System.out.println(JsonUtil.toJsonStr(userInfoC2));
+Console.log("Timer C2 took {} ms", timer.intervalMs("C2"));
+
 ```
 
 ### 地址数据源切换
