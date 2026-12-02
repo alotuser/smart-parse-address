@@ -50,6 +50,23 @@ UserInfo userInfoC2 = SmartAgent.parseUserAddressString(textC2).getUserInfo();
 System.out.println(JsonUtil.toJsonStr(userInfoC2));
 Console.log("Timer C2 took {} ms", timer.intervalMs("C2"));
 
+sysout：
+
+{"address":"南苏州路333号中国东方航空公司","areaId":"11489","city":"上海市","cityCode":"310100","county":"黄浦区","countyCode":"310101","empty":false,"mobile":"13166666666","name":"李丽","province":"上海市","provinceCode":"310000"}
+Timer A1 took 325 ms
+{"address":"南苏州路333号中国东方航空公司","areaId":"11489","city":"上海市","cityCode":"310100","county":"黄浦区","countyCode":"310101","empty":false,"mobile":"13166666666","name":"李丽","province":"上海市","provinceCode":"310000"}
+Timer A2 took 1 ms
+{"address":"南苏州路333号中国东方航空公司","areaId":"11489","city":"上海市","cityCode":"310100","county":"黄浦区","countyCode":"310101","empty":false,"mobile":"13166666666","name":"李丽","province":"上海市","provinceCode":"310000"}
+Timer A3 took 1 ms
+{"address":"南苏州路333号中国东方航空公司","areaId":"11489","city":"上海市","cityCode":"310100","county":"黄浦区","countyCode":"310101","empty":false,"mobile":"13166666666","name":"李丽","province":"上海市","provinceCode":"310000"}
+Timer B1 took 1 ms
+{"address":"南苏州路333号中国东方航空公司","areaId":"11489","city":"上海市","cityCode":"310100","county":"黄浦区","countyCode":"310101","empty":false,"mobile":"13166666666","name":"李丽","province":"上海市","provinceCode":"310000"}
+Timer B2 took 1 ms
+{"address":"南苏州路333号中国东方航空公司","areaId":"11489","city":"上海市","cityCode":"310100","county":"黄浦区","countyCode":"310101","empty":false,"province":"上海市","provinceCode":"310000"}
+Timer C1 took 3 ms
+{"address":"庄村2005号","areaId":"6648","city":"沈阳市","cityCode":"210100","county":"大东区","countyCode":"210104","empty":false,"mobile":"18888888888","name":"张三","province":"辽宁省","provinceCode":"210000"}
+Timer C2 took 3 ms
+
 ```
 
 ### 地址数据源切换
