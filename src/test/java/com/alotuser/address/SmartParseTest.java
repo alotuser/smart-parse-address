@@ -54,6 +54,15 @@ class SmartParseTest {
 		UserInfo userInfoC1 = SmartAgent.parseUserAddressString(textC1).getUserInfo();
 		System.out.println(JsonUtil.toJsonStr(userInfoC1));
 		Console.log("Timer C1 took {} ms", timer.intervalMs("C1"));
+		
+		timer.start("C2");
+		String textC2 = "大东庄村 2005 号 张三18888888888";
+		UserInfo userInfoC2 = SmartAgent.parseUserAddressString(textC2).getUserInfo();
+		System.out.println(JsonUtil.toJsonStr(userInfoC2));
+		Console.log("Timer C2 took {} ms", timer.intervalMs("C2"));
+		
+		
+		
 	}
 
 }

@@ -1,5 +1,6 @@
 package com.alotuser.address.core;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
@@ -8,6 +9,7 @@ import com.alotuser.address.assets.AddressInfo;
 import com.alotuser.address.assets.UserInfo;
 import com.alotuser.address.data.AddressDataLoader;
 import com.alotuser.address.data.LocalAddressDataLoader;
+import com.alotuser.address.util.SpaUtil;
 
 import cn.alotus.core.collection.CollUtil;
 import cn.alotus.core.collection.ListUtil;
@@ -29,10 +31,14 @@ public class SmartParse {
     /** 地址层级匹配核心处理器 */
     private SmartMatch smartMatch;
 
+    /** 地址片段顺序匹配处理器 */
+    private SmartByOne smartByOne;
+
     /**
      * 无参构造，默认使用本地JSON地址库加载器
      */
     public SmartParse() {
+    	smartByOne = new SmartByOne();
         smartMatch = new SmartMatch();
         this.addressDataLoader = new LocalAddressDataLoader();
     }
@@ -42,6 +48,7 @@ public class SmartParse {
      * @param addressDataLoader 自定义地址数据加载实现（本地/远程/内存等）
      */
     public SmartParse(AddressDataLoader addressDataLoader) {
+    	smartByOne = new SmartByOne();
         smartMatch = new SmartMatch();
         this.addressDataLoader = addressDataLoader;
     }
@@ -119,6 +126,24 @@ public class SmartParse {
             // 最短文本=姓名，最长文本=详细地址
             String name = comparatorList.getMin();
             String address = comparatorList.getMax();
+            
+            if (StrUtil.isEmpty(name)||StrUtil.isEmpty(address)) { 
+            	 
+            	UserInfo userInfoByOne = smartByOne.matchUserAddress(addressList, text, level);
+            	
+            	// 顺序匹配已拆出姓名与地址，命中则直接采用
+            	if (!userInfoByOne.isEmpty()) {
+            		if (StrUtil.isNotEmpty(userInfoByOne.getName())) {
+            			userInfo.setName(userInfoByOne.getName());
+            		}
+            		userInfo.setMobile(StrUtil.blankToDefault(userInfoByOne.getMobile(), mobile));
+            		userInfo.setAddressInfo(userInfoByOne);
+            		userInfo.setMatchScore(userInfoByOne.getMatchScore());
+            		return userInfo;
+            	}
+            	
+            }
+            
             // 匹配省市区街道层级信息
             AddressInfo addressInfo = smartMatch.matchAddress(addressList, address, level);
 

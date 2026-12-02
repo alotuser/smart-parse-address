@@ -1,5 +1,7 @@
 package com.alotuser.address.assets;
 
+import com.alibaba.fastjson2.annotation.JSONField;
+
 import cn.alotus.core.util.StrUtil;
 
 /**
@@ -47,8 +49,23 @@ public class AddressInfo {
 	 */
 	private String address;
 
+	/**
+	 * 顺序命中字符数（仅 SmartByOne 顺序匹配填充）
+	 * 数值越大越像地址，0 表示顺序匹配不上，不参与 JSON 序列化
+	 */
+	@JSONField(serialize = false)
+	private Integer matchScore;
+
 	public boolean isEmpty() {
 		return StrUtil.isAllEmpty(provinceCode, cityCode, countyCode, streetCode) || areaId == null;
+	}
+
+	public Integer getMatchScore() {
+		return matchScore == null ? 0 : matchScore;
+	}
+
+	public void setMatchScore(Integer matchScore) {
+		this.matchScore = matchScore;
 	}
 
 	public String getProvince() {
