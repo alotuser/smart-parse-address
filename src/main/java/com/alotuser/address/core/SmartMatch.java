@@ -267,8 +267,8 @@ public class SmartMatch {
 	/**
 	 * set Match Info
 	 * 
-	 * @param info
-	 * @param matchAddress
+	 * @param info         目标地址信息
+	 * @param matchAddress 匹配到的地址明细
 	 */
 	protected void setMatchAddressInfo(AddressInfo info, MatchAddress matchAddress) {
 		info.setProvince(matchAddress.getProvince());

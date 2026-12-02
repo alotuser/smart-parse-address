@@ -60,6 +60,9 @@ public class SpaUtil {
 
 	/**
 	 * 统计AddressInfo填充了几级地址
+	 *
+	 * @param info 地址匹配结果
+	 * @return 已填充的层级数量，省、市、区、街道有值即计数
 	 */
 	public static int countAddressDepth(AddressInfo info) {
 	    int depth = 0;

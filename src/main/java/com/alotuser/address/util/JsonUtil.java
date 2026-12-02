@@ -21,9 +21,10 @@ public class JsonUtil {
 	/**
 	 * Parses the json stream of the url as a {@link JSONArray}.
      * Returns {@code null} if received {@link URL} is {@code null}.
-	 * @param url the specified url to be parsed
-	 * @param type the specified actual class of {@link T}
-	 * @return
+	 * @param <T>  列表元素类型
+	 * @param url  the specified url to be parsed
+	 * @param type the specified actual class of {@code T}
+	 * @return 解析得到的对象列表，参数为 null 时返回 null
 	 */
 	public static <T> List<T> parseArray(URL url, Class<T> type) {
 
@@ -41,9 +42,10 @@ public class JsonUtil {
 	/**
 	 * Parses the json stream as a {@link JSONArray}. Returns {@code null}
      * if received {@link InputStream} is {@code null} or its content is null.
-	 * @param in the specified stream to be parsed
-	 * @param type the specified actual class of {@link T}
-	 * @return
+	 * @param <T>  列表元素类型
+	 * @param in   the specified stream to be parsed
+	 * @param type the specified actual class of {@code T}
+	 * @return 解析得到的对象列表，流或内容为 null 时返回 null
 	 */
 	@SuppressWarnings("unchecked")
 	public static <T> List<T> parseArray(InputStream in, Class<T> type) {
@@ -64,11 +66,12 @@ public class JsonUtil {
 	}
 
 	/**
-     * Parses the json string as a list of {@link T}. Returns
+     * Parses the json string as a list of {@code T}. Returns
      * {@code null} if received {@link String} is {@code null} or empty.
      *
+     * @param <T>  列表元素类型
      * @param text the specified string to be parsed
-     * @param type the specified actual class of {@link T}
+     * @param type the specified actual class of {@code T}
      * @return {@link List} or {@code null}
      */
 	public static <T> List<T> parseArray(String text, Class<T> type) {

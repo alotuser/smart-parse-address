@@ -7,7 +7,7 @@ import com.alotuser.address.assets.Address;
 import cn.alotus.core.io.resource.ResourceUtil;
 
 /**
- * 加载本地地址数据->resources/areaData.json
+ * 加载本地地址数据，读取 resources/areaData.json
  * 
  * @author I6view
  *

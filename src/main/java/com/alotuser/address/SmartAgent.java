@@ -50,17 +50,16 @@ public class SmartAgent implements Serializable {
      * 全局生效：所有无参构造/无URL参数创建的SmartAgent均复用该加载器
      *
      * <p>使用示例：
-     * <pre>{@code
+     * <pre><code>
      * // 自定义固定内存数据
-     * List<Address> memoryAddressData = loadFromDb();
+     * List&lt;Address&gt; memoryAddressData = loadFromDb();
      * SmartAgent.setGlobalAddressDataLoader(new AddressDataLoader() {
-     *     @Override
-     *     public List<Address> loadData() {
+     *     &#64;Override
+     *     public List&lt;Address&gt; loadData() {
      *         return memoryAddressData;
      *     }
      * });
-     *
-     * }</pre>
+     * </code></pre>
      *
      * @param customLoader 自定义数据源加载实现（支持本地文件、远程URL、数据库、内存静态数据等）
      * @throws IllegalArgumentException 入参为null时抛出非法参数异常
