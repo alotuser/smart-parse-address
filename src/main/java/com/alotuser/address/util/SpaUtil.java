@@ -20,7 +20,7 @@ public class SpaUtil {
 	 * 2. 指定符号 ,，|、/;；:：\ 分割
 	 * 只要匹配任意一个，就切开
 	 */
-	private static final Pattern SPLIT_PATTERN = Pattern.compile("[\\s,，|、/;；:：\\\\]");
+	private static final Pattern SPLIT_PATTERN = Pattern.compile("[\\s,.。，|、/;；:：\\\\]");
 
 	/**
 	 * 按空白以及指定符号拆分字符串，自动trim、过滤空白片段

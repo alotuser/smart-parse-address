@@ -1,6 +1,5 @@
 package com.alotuser.address.core;
 
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
@@ -129,8 +128,8 @@ public class SmartParse {
             
             if (StrUtil.isEmpty(name)||StrUtil.isEmpty(address)) { 
             	 
-            	UserInfo userInfoByOne = smartByOne.matchUserAddress(addressList, text, level);
-            	
+            	String[] texts = SpaUtil.split(StrUtil.removeAll(text, mobile));
+            	UserInfo userInfoByOne = smartByOne.matchUserAddress(addressList, texts, level);
             	// 顺序匹配已拆出姓名与地址，命中则直接采用
             	if (!userInfoByOne.isEmpty()) {
             		if (StrUtil.isNotEmpty(userInfoByOne.getName())) {

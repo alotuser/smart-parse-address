@@ -10,6 +10,9 @@ import cn.alotus.core.lang.Console;
 
 class SmartParseTest {
 
+	
+	public static TimeInterval timer = new TimeInterval();
+	
 	public static void main(String[] args) {
 
 		// 本地指定文件：相对路径、Windows 绝对路径都支持（内部转成 file: URL，空格和中文会自动编码）
@@ -17,7 +20,7 @@ class SmartParseTest {
 		String url = "file:D:\\tg\\areaData.json";
 		SmartAgent.setGlobalAddressDataLoader(new UrlAddressDataLoader(url));
 
-		final TimeInterval timer = new TimeInterval();
+		
  
 		timer.start("A1");
 		String textA1 = "收货人: 李丽 手机号码: 13166666666 所在地区: 上海市黄浦区 详细地址: 南苏州路333号中国东方航空公司\n";
@@ -61,8 +64,13 @@ class SmartParseTest {
 		System.out.println(JsonUtil.toJsonStr(userInfoC2));
 		Console.log("Timer C2 took {} ms", timer.intervalMs("C2"));
 		
+		timer.start("C3");
+		String textC3 = "赵大哥 重庆市.重庆市.巴南区.一品街道重庆市，巴南区，一品镇 18000000000";//赵大哥 重庆市重庆市巴南区一品街道重庆市，巴南区，一品镇 18000000000
+		UserInfo userInfoC3 = SmartAgent.parseUserAddressString(textC3).getUserInfo();
+		System.out.println(JsonUtil.toJsonStr(userInfoC3));
+		Console.log("Timer C3 took {} ms", timer.intervalMs("C3"));
 		
-		
+
 	}
 
 }

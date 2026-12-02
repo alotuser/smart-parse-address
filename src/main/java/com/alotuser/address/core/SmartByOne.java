@@ -80,23 +80,58 @@ public class SmartByOne {
 		}
 		// 市
 		if (maxLevel >= 1) {
-			match = matchPrefix(matchText, position, childrenOf(addressList, province, 1));
+			List<Address> cityCandidates = childrenOf(addressList, province, 1);
+			match = matchPrefix(matchText, position, cityCandidates);
+			if (match == null) {
+				// 文本重复写了已命中的上级名，跳过后再试一次
+				position = skipRepeatName(matchText, position, province);
+				match = matchPrefix(matchText, position, cityCandidates);
+			}
 			if (match != null) {
 				city = match.getAddress();
 				position += match.getLength();
 			}
 		}
-		// 区县
+		// 区县：市未命中时只在本省子孙中查找，避免落到外省的区县
 		if (maxLevel >= 2) {
-			match = matchPrefix(matchText, position, childrenOf(addressList, city, 2));
+			List<Address> countyCandidates;
+			if (city != null) {
+				countyCandidates = childrenOf(addressList, city, 2);
+			} else if (province != null) {
+				countyCandidates = new ArrayList<Address>();
+				collectLevel(childrenOf(addressList, province, 1), 1, 0, countyCandidates);
+			} else {
+				countyCandidates = childrenOf(addressList, null, 2);
+			}
+			match = matchPrefix(matchText, position, countyCandidates);
+			if (match == null) {
+				position = skipRepeatName(matchText, position, province, city);
+				match = matchPrefix(matchText, position, countyCandidates);
+			}
 			if (match != null) {
 				county = match.getAddress();
 				position += match.getLength();
 			}
 		}
-		// 街道
+		// 街道：按最近的已命中上级取候选，避免跨省市误命中同名街道
 		if (maxLevel >= 3) {
-			match = matchPrefix(matchText, position, childrenOf(addressList, county, 3));
+			List<Address> streetCandidates;
+			if (county != null) {
+				streetCandidates = childrenOf(addressList, county, 3);
+			} else if (city != null) {
+				streetCandidates = new ArrayList<Address>();
+				collectLevel(childrenOf(addressList, city, 2), 1, 0, streetCandidates);
+			} else if (province != null) {
+				streetCandidates = new ArrayList<Address>();
+				collectLevel(childrenOf(addressList, province, 1), 2, 0, streetCandidates);
+			} else {
+				streetCandidates = childrenOf(addressList, null, 3);
+			}
+			match = matchPrefix(matchText, position, streetCandidates);
+			if (match == null) {
+				position = skipRepeatName(matchText, position, province, city, county);
+				match = matchPrefix(matchText, position, streetCandidates);
+			}
 			if (match != null) {
 				street = match.getAddress();
 				position += match.getLength();
@@ -452,6 +487,36 @@ public class SmartByOne {
 	}
 
 	/**
+	 * 跳过多余的上级地区名（文本里重复写了省名、市名等）
+	 *
+	 * @param text  已净化的文本
+	 * @param from  当前游标位置
+	 * @param names 已命中的上级地区，可为 null
+	 * @return 跳过后的游标位置，未命中任何名字时原样返回
+	 */
+	private int skipRepeatName(String text, int from, Address... names) {
+		if (from >= text.length()) {
+			return from;
+		}
+		String rest = StrUtil.subSuf(text, from);
+		for (Address address : names) {
+			if (address == null || StrUtil.isEmpty(address.getName())) {
+				continue;
+			}
+			String name = address.getName();
+			if (rest.startsWith(name)) {
+				return from + name.length();
+			}
+			// 简称形式，如“重庆”对应“重庆市”
+			String shortName = trimRegionSuffix(name);
+			if (shortName.length() >= 2 && rest.startsWith(shortName)) {
+				return from + shortName.length();
+			}
+		}
+		return from;
+	}
+
+	/**
 	 * 命中较长的优先
 	 */
 	private static PrefixMatch better(PrefixMatch current, PrefixMatch candidate) {
@@ -538,10 +603,11 @@ public class SmartByOne {
 //				,{ "浙江省杭州市西湖区文三路", "100", "", "","号三" }
 //				,{ "浙江省杭州市西湖区文三路", "100","号三" }
 //				,{ "浙江省杭州市西湖区文三路", "100","浙江省杭州市西湖区文三路" }
-//		
+//				,{ "赵大哥", "重庆市","重庆市" ,"巴南区","一品街道重庆市","巴南区","一品镇"}
+//				
 //		};
 //		for (String[] group : groups) {
-//			UserInfo userInfo = smartByOne.matchmatchUserAddress(addressList, group, null);
+//			UserInfo userInfo = smartByOne.matchUserAddress(addressList, group, null);
 //			System.out.println(String.join("|", group) + " → 姓名=" + userInfo.getName() + " 得分=" + userInfo.getMatchScore() + " 省=" + userInfo.getProvince() + " 市=" + userInfo.getCity() + " 区=" + userInfo.getCounty() + " 剩余=" + userInfo.getAddress());
 //		}
 //	}
