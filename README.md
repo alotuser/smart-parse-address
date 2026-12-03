@@ -13,7 +13,7 @@
 <dependency>
     <groupId>com.github.alotuser</groupId>
     <artifactId>smart-parse-address</artifactId>
-    <version>1.8.2</version>
+    <version>1.8.3</version>
 </dependency>
 ```
 
