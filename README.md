@@ -50,6 +50,12 @@ UserInfo userInfoC2 = SmartAgent.parseUserAddressString(textC2).getUserInfo();
 System.out.println(JsonUtil.toJsonStr(userInfoC2));
 Console.log("Timer C2 took {} ms", timer.intervalMs("C2"));
 
+timer.start("C3");
+String textC3 = "赵大哥 重庆市.重庆市.巴南区.一品街道重庆市，巴南区，一品镇 18000000000";//赵大哥 重庆市重庆市巴南区一品街道重庆市，巴南区，一品镇 18000000000
+UserInfo userInfoC3 = SmartAgent.parseUserAddressString(textC3).getUserInfo();
+System.out.println(JsonUtil.toJsonStr(userInfoC3));
+Console.log("Timer C3 took {} ms", timer.intervalMs("C3"));
+
 sysout：
 
 {"address":"南苏州路333号中国东方航空公司","areaId":"11489","city":"上海市","cityCode":"310100","county":"黄浦区","countyCode":"310101","empty":false,"mobile":"13166666666","name":"李丽","province":"上海市","provinceCode":"310000"}
